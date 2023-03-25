@@ -24,11 +24,12 @@
 
 ## O2 
 
-### Folding and Docking
+### Folding 
 - Alphafold
 - ESMfold
 - Omegafold
-- MMseqs
+
+### Docking
 - DiffDock Masked
 - Equibind
 
@@ -37,6 +38,11 @@
 - Combs2
 - FrameDiff
 - ProteinMPNN
+
+### Search 
+- Foldseek
+- MASTER
+- MMseqs
 
 ### Chemistry
 - Graph matcher
