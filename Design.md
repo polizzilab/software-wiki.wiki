@@ -1,4 +1,27 @@
 # Combs2
+
+### Installation Details
+
+workstation installation path: `/nfs/polizzi/shared/programs/design/Combs2/`
+
+github: https://github.com/npolizzi/Combs2 (Note: the most up-to-date branch is called `combs2prop`)
+
+pulled and maintained by: `jchang`, `jmou`, `npolizzi`
+
+last date pulled: 04/06/23
+
+### Usage and Example Scripts
+
+* A general overview of the algorithm can be found [in this google doc](https://docs.google.com/document/d/1ENXd5WWtutNKBLvAVEaefkTEDhXzNpebwMV6FI-SC4I/edit#)
+* Brief tutorials on how to run combs can be found [in the repo under tutorials/](https://github.com/npolizzi/Combs2/tree/combs2prop/tutorials):
+    * A brief explanation of the steps are in [this notebook](https://github.com/npolizzi/Combs2/blob/combs2prop/tutorials/combs_tutorial.ipynb)
+    * An example python script to run combs with biotin is [here](https://github.com/npolizzi/Combs2/blob/combs2prop/tutorials/files/HPC_scripts/biotin/run_design.py)
+* Various lab members have written scripts which use Combs for design:
+    * Jody has made a detailed explanation of the full design workflow is illustrated with the ligand doxorubicin in the repo [polizzilab/doxo](https://github.com/polizzilab/doxo)
+    * Jerry has scripts to run a parameter sweep of combs [here](https://www.dropbox.com/sh/rvirl090gx0u04l/AACEtLCa3e_ZRf_7JURt4jCLa?dl=0). Note that this is with a fixed ligand placement!
+
+
+
 # Qbits 
 # RFDesign (hallucination & inpainting)
 # Framediff
