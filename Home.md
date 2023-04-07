@@ -1,5 +1,16 @@
 # Polizzi lab dry lab wiki
 
+Shared softwares are installed on the workstation under  `/nfs/polizzi/shared` and on o2 under  `/n/data1/hms/bcmp/polizzi/lab`. Click the side bar --> to view softwares in each category.
+
+If you install a new piece of software, please:
+* Put it on the workstation and/or O2 under the corresponding category.
+* Add an entry to the wiki page of that software category (hit "edit" in the upper right)
+* Add your name and update the date
+* Consider including example scripts or a tutorial for how to use the software.
+* Ping the other group members on the `#computation` slack channel
+
+*Did you know!* We have collected helpful tips and tricks for how to effectively work with computers on the [Tips and Tricks](https://github.com/polizzilab/software-wiki/wiki/Tips-and-Tricks) page.
+
 ## Compute resources
 
 The lab has the following computer resources:
@@ -29,6 +40,4 @@ The lab has the following computer resources:
 
 ### GPU workstation
 ### Future workstations?
-
-## Softwares
 
