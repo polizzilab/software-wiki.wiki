@@ -2,7 +2,8 @@
 
 ### Installation Details
 
-workstation installation path: `/nfs/polizzi/shared/programs/design/Combs2/`
+workstation installation path: `/nfs/polizzi/shared/programs/design/Combs2/`  
+o2 installation path: `/n/data1/hms/bcmp/polizzi/lab/Combs2/`
 
 github: https://github.com/npolizzi/Combs2 (Note: the most up-to-date branch is called `combs2prop`)
 
