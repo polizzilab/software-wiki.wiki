@@ -1,5 +1,3 @@
-# Tips and Tricks
-
 *An opinionated guide on using your computer effectively, by Jeffrey*
 
 For a professional chef, the knife and cutting board are an extension of the body. An experienced pilot knows every control in their cockpit. And likewise, an effective computer programer is intimately familiar with their tool -- the computer -- and can easily get it do precisely what they want!
