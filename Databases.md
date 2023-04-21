@@ -1,6 +1,8 @@
 
 ### Workstation
 - vdM database
+    - Found under `/nfs/polizzi/shared/databases/combs/vdMs/` and maintained by Jeffrey
+    - last updated 04/21/23 with water-mediated vdMs
 - Qbits 2p8A database
 - PDBBind-refined
 - propedia
@@ -12,5 +14,7 @@
 
 ### O2
 - vdM database
+    - Found under `/n/data1/hms/bcmp/polizzi/lab/databases/combs/vdMs/` and maintained by Jeffrey
+    - last updated 04/21/23 with water-mediated vdMs
 - Qbits 2p8A database
 - PDBBind 
