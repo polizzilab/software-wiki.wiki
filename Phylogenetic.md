@@ -1,2 +1,3 @@
-created by Jerry. Will upload some phylogenetic programs soon...
+The folder is created by Jerry. Jerry will upload some common programs for building phylogenetic trees and ancestral sequence reconstructions.
+
 051823 update: RaxML
