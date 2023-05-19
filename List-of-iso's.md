@@ -1,5 +1,7 @@
 Lovingly compiled by Jeffrey for your amusement and education
 
+Please add any terms I am missing I will be endlessly thankful!
+
 in alphabetical order:
 
 | term  | meaning        | field | encountered? |
