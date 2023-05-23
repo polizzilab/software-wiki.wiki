@@ -27,6 +27,25 @@ last date pulled: 04/06/23
 # RFDesign (hallucination & inpainting)
 # Framediff
 
+# RFDiffusion
+
+### Installation Details
+
+workstation installation path: `/nfs/polizzi/shared/programs/design/RFdiffusion/`
+
+github: https://github.com/RosettaCommons/RFdiffusion
+
+pulled and maintained by: `jmou`
+
+last date pulled: 4/01/23
+
+### Usage and Example Scripts
+
+- if you don't want to install the environment yourself, you can use `/nfs/polizzi/jmou/miniconda3/envs/SEnv` - I also added prody to this environment
+- see github and example scripts at https://github.com/RosettaCommons/RFdiffusion/tree/main/examples 
+- RFdiffusion uses hydra to parse inputs. The full set of available options are in the config file [here](https://github.com/RosettaCommons/RFdiffusion/blob/main/config/inference/base.yaml).
+- using the `inpaint_seq` option generally has given lower quality results, i.e. backbone irregularities and larger backbone deviation from the fixed structure
+
 # ProteinMPNN
 
 ### Installation Details
