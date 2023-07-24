@@ -49,7 +49,9 @@ Slurm is a workload manager that has been installed on our workstations. It help
 
 Currently Slurm is installed for 3 workstations (aka partitions): `np-cpu-1`, `np-gpu-1`, and `np-gpu-2`. Our main workstation `npl1.in.hwlab` is NOT accessible via Slurm right now. **Even though it is possible to submit jobs without Slurm on these 3 partitions, it is not recommended because this may interfere with existing Slurm jobs.** Therefore, everything submitted to `np-cpu-1`, `np-gpu-1`, and `np-gpu-2` should be through Slurm. `npl1.in.hwlab` can be used 'interactively' for general development, prototyping, and shorter runs. Ideally, VScode should be run through `npl1.in.hwlab` as well. 
 
-On slurm we have two partitions, `np-cpu` which only submits to `np-cpu-1` and also `np-gpu` which submits to `np-gpu-1` or `np-gpu-2` depending on which one has more available resources.
+On slurm we have two partitions:
+- `np-cpu` submits to `np-cpu-1` 
+- `np-gpu` submits to `np-gpu-1` or `np-gpu-2` depending on which one has more available resources
 
 Here is a commented Slurm bash script. All comments starting with `#SBATCH` are interpreted by Slurm, the order does not matter. 
 
