@@ -84,3 +84,4 @@ python run_combs.py
 Other important commands:
 - to submit the above script, save it as `slurm_script.sh` and `sbatch slurm_script.sh`
 - `sacct` to view currently running jobs
+- `scancel <jobid> to cancel a running or pending job
