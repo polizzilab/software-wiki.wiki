@@ -29,6 +29,11 @@ The lab has the following computer resources:
 * Tasks can be run directly from the command line. Please be conscious this is a shared resource, so make sure to leave computational resources for others to use!
     * If you are running a task on multiple cores, you can specify how many cores to use; e.g. with [GNU parallel](https://www.gnu.org/software/parallel/) you can specify with the `-P` flag: `parallel -P 32 'python pdb2fasta.py {} > fastas_protassign/{/}' ::: /nfs/polizzi/npolizzi/Combs2/database/pdb_protassign_2p5_0p3_c/*`
 
+### CPU workstation: `np-cpu-1`
+
+### GPU workstaitons: `np-gpu-1` and `np-gpu-2`
+
+
 ### [o2 cluster](https://harvardmed.atlassian.net/wiki/spaces/O2/pages/2071724057/Orientation+for+New+O2+Cluster+Users): `o2.hms.harvard.edu`
 
 * For larger-scale or repetetive tasks
@@ -38,6 +43,38 @@ The lab has the following computer resources:
 * You have write and read access to the shared lab resources at `/n/data1/hms/bcmp/polizzi/lab`.
 * When you log in, you are taken to a login node; you are not allowed to run compute-intensive jobs on this. Rather, jobs are sent through the [SLURM](https://harvardmed.atlassian.net/wiki/spaces/O2/pages/1586793632/Using+Slurm+Basic) software, which schedules and manages jobs for the hundreds (thousands)? of users of the shared resources.
 
-### GPU workstation
-### Future workstations?
+## Using Slurm
 
+Slurm is a workload manager that has been installed on our workstations. It helps manage compute resources by allowing users to submit jobs while requesting a certain amount of resources (such as CPU cores or GPUs). Allowing Slurm to schedule these jobs allows us allocate resources more efficiently and reduce manual management of jobs, i.e. checking when jobs to finish before starting new ones. Read more here: https://slurm.schedmd.com/quickstart.html 
+
+Currently Slurm is installed for 3 workstations (aka partitions): `np-cpu-1`, `np-gpu-1`, and `np-gpu-2`. Our main workstation `npl1.in.hwlab` is NOT accessible via Slurm right now. **Even though it is possible to submit jobs without Slurm on these 3 partitions, it is not recommended because this may interfere with existing Slurm jobs.** Therefore, everything submitted to `np-cpu-1`, `np-gpu-1`, and `np-gpu-2` should be through Slurm. `npl1.in.hwlab` can be used 'interactively' for general development, prototyping, and shorter runs. Ideally, VScode should be run through `npl1.in.hwlab` as well. 
+
+On slurm we have two partitions, `np-cpu` which only submits to `np-cpu-1` and also `np-gpu` which submits to `np-gpu-1` or `np-gpu-2` depending on which one has more available resources.
+
+Here is a commented Slurm bash script. All comments starting with `#SBATCH` are interpreted by Slurm, the order does not matter. 
+
+```
+#!/bin/bash
+
+#SBATCH -p np-cpu # either np-gpu or np-cpu
+#SBATCH -c 2 # number of cores
+#SBATCH -J job_name # job name
+#SBATCH -o slurm.%x.%A.out # standard out will be printed to this file. %A is the job ID number and %x is the job name
+#SBATCH -e slurm.%x.%A.err # standard error will be printed to this file
+
+#SBATCH --mail-user=name@mit.edu # email for updates 
+#SBATCH --mail-type=ALL # include all types of updates - when the job starts, if it fails, when it finishes
+
+
+#OPTIONAL commands:
+
+#SBATCH -w np-gpu-1 # ONLY if using np-gpu - you can specify whether you want np-gpu-1 or np-gpu-2 here 
+#SBATCH --mem=20G # memory requested - OPTIONAL for now since it's difficult to predict and your run will stop if you exceed this
+#SBATCH --array=0-8 # submit an array of jobs. In this case the commands below will be run 9 times, each time the variable `${SLURM_ARRAY_TASK_ID}` will be different. 
+
+
+#SCRIPT below: everything below is what you would typically type on the command line to submit a job.
+
+python run_combs.py 
+
+```
