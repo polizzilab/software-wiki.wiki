@@ -58,6 +58,7 @@ Here is a commented Slurm bash script. All comments starting with `#SBATCH` are 
 ```
 #!/bin/bash
 
+#SBATCH -A polizzi # must include this for submit permissions
 #SBATCH -p np-cpu # either np-gpu or np-cpu
 #SBATCH -c 2 # number of cores
 #SBATCH -J job_name # job name
@@ -84,5 +85,5 @@ python run_combs.py
 Other important notes:
 - to submit the above script, save it as `slurm_script.sh` and `sbatch slurm_script.sh`
 - `sacct` to view currently running jobs
-- `scancel <jobid> to cancel a running or pending job
+- `scancel <jobid>` to cancel a running or pending job
 - jobs can be submitted and viewed while ssh'ed into any partition including `npl1.in.hwlab`
