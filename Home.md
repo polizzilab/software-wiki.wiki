@@ -80,3 +80,7 @@ Here is a commented Slurm bash script. All comments starting with `#SBATCH` are 
 python run_combs.py 
 
 ```
+
+Other important commands:
+- to submit the above script, save it as `slurm_script.sh` and `sbatch slurm_script.sh`
+- `sacct` to view currently running jobs
