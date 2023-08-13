@@ -1,1 +1,0 @@
-TMalign tutorial can be found in /nfs/polizzi/cyao/TMalign_tutorial
