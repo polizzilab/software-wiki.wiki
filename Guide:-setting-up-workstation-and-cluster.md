@@ -13,30 +13,30 @@ Our workstations are shared by all lab members for interactively developing code
 
 Most lab members choose to use [vscode](https://code.visualstudio.com/) as a powerful, intuitive, and graphical way to connect to the workstation. It is easy to use for running python notebooks, developing python scripts, and general file management. However, it is still limited in:
 
-    * Uploading and downloading files
-    * Viewing `.pdb` files
-    * Submitting longer jobs to continue running after you exit vscode
-    * Any text-based terminal commands
+* Uploading and downloading files
+* Viewing `.pdb` files
+* Submitting longer jobs to continue running after you exit vscode
+* Any text-based terminal commands
 
 For running text-based commands, it is recommended to use `ssh` from a dedicated terminal app. This is a better alternative to the small default vscode terminal window!
 
-    * On Mac, you can use the built-in Terminal app or download iTerm2; on Windows, download [putty](https://www.putty.org/). The default colors and font sizes are rather ugly; please modify preferences to find something that suits you better.
-    * Run the command `ssh USER@npl1.in.hwlab`.  This will connect you to the workstation, log you in, and present you with a text-based "shell" to interfacing with the workstation. SSH stands for secure shell. If you are new to this way of using computers, please google "introduction to the unix shell" for some guides.
-    * Under the hood, `ssh` is a protocol that your local computer uses to communicate with the workstation. Once the connection is established there are many things you can do. In fact, many other tools such as vscode and `scp` are built on top of an underlying `ssh` connection.
+* On Mac, you can use the built-in Terminal app or download iTerm2; on Windows, download [putty](https://www.putty.org/). The default colors and font sizes are rather ugly; please modify preferences to find something that suits you better.
+* Run the command `ssh USER@npl1.in.hwlab`.  This will connect you to the workstation, log you in, and present you with a text-based "shell" to interfacing with the workstation. SSH stands for secure shell. If you are new to this way of using computers, please google "introduction to the unix shell" for some guides.
+* Under the hood, `ssh` is a protocol that your local computer uses to communicate with the workstation. Once the connection is established there are many things you can do. In fact, many other tools such as vscode and `scp` are built on top of an underlying `ssh` connection.
 
 For submitting longer-running commands, it is recommended to use `tmux`. See our [Guide to using tmux](./Guide:-Software#tmux)
 
 Transferring files to and from the workstation can be [pretty clunky](https://sbgrid.org/corewiki/faq-moving-data.md). 
 
-    * Some use vscode; some use command-line tools such as `scp` or `rsync` on the terminal (google these if curious).
-    * To ease the friction of manually using `rsync`, I (`jchang`) like to use a helper script on my local machine as a wrapper to `rsync`. You can find it [here]('https://github.com/polizzilab/software-wiki/helper-scripts/wsync.sh'). 
-    * **Try this!** If you want to drag-and-drop files on the workstation as if they were local files on your computer, you can use the tool `sshfs`. This uses an `ssh` to mount a workstation directory as a separate filesystem (`fs`) on your own computer (google "unix mount" if curious). Once you download `sshfs` on your computer, run this command on your computer: `sudo sshfs -o allow_other,default_permissions {USER}@transfer.sbgrid.org:/nfs/polizzi/{USER} /PATH/TO/MOUNT/POINT`. Here `{USER}` is your sbgrid username, and `/PATH/TO/MOUNT/POINT` is an empty folder on your computer. Your workstation files will then "magically" appear under that empty folder you specified. Note that you will have to reconnect each time you lose access to the internet because the underlying ssh connection will be terminated.
+* Some use vscode; some use command-line tools such as `scp` or `rsync` on the terminal (google these if curious).
+* To ease the friction of manually using `rsync`, I (`jchang`) like to use a helper script on my local machine as a wrapper to `rsync`. You can find it [here]('https://github.com/polizzilab/software-wiki/helper-scripts/wsync.sh'). 
+* **Try this!** If you want to drag-and-drop files on the workstation as if they were local files on your computer, you can use the tool `sshfs`. This uses an `ssh` to mount a workstation directory as a separate filesystem (`fs`) on your own computer (google "unix mount" if curious). Once you download `sshfs` on your computer, run this command on your computer: `sudo sshfs -o allow_other,default_permissions {USER}@transfer.sbgrid.org:/nfs/polizzi/{USER} /PATH/TO/MOUNT/POINT`. Here `{USER}` is your sbgrid username, and `/PATH/TO/MOUNT/POINT` is an empty folder on your computer. Your workstation files will then "magically" appear under that empty folder you specified. Note that you will have to reconnect each time you lose access to the internet because the underlying ssh connection will be terminated.
 
 Finally, for viewing `.pdb` files on the workstation:
 
-    * One way is to transfer them to your local computer with the above methods and then open pymol.
-    * Another way is to use the protein viewer extension in vscode. It works but it's a little clunky.
-    * Finally, one way is to host a http server on the workstation and point your pymol to load files from there. Jody uses the script [here]('https://github.com/polizzilab/software-wiki/helper-scripts/pymol_http.py'). Just run the script and copy-paste the `load` commands into your pymol command window.
+* One way is to transfer them to your local computer with the above methods and then open pymol.
+* Another way is to use the protein viewer extension in vscode. It works but it's a little clunky.
+* Finally, one way is to host a http server on the workstation and point your pymol to load files from there. Jody uses the script [here]('https://github.com/polizzilab/software-wiki/helper-scripts/pymol_http.py'). Just run the script and copy-paste the `load` commands into your pymol command window.
 
 ## Connecting to o2
 
