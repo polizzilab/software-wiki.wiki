@@ -11,9 +11,9 @@ Our workstations are shared by all lab members for interactively developing code
 
 Once your have access to the workstations and o2, please configure your account to use our lab's shared python environments as follows:
 
-* On the workstation, copy the lines in our [shared .bashrc](https://github.com/polizzilab/software-wiki/dotfiles/shared_polizzi_npl1.bashrc) onto the top of your personal bashrc at `~/.bashrc`. This will set various environmental variables.
+* On the workstation, copy the lines in our [shared .bashrc](https://github.com/polizzilab/software-wiki/blob/main/dotfiles/shared_polizzi_npl1.bashrc) onto the top of your personal bashrc at `~/.bashrc`. This will set various environmental variables.
 * On o2, make sure that you are part of the `polizzi` user group so that you have read/write permissions to our lab shared directory. To check whether you do, type the command `groups` to list the user groups your account is part of. If `polizzi` is not in the list, please email o2 IT and ask them to add you to the UNIX user group `polizzi`.
-* Once you do, on o2, copy the lines in our [shared .bashrc](https://github.com/polizzilab/software-wiki/dotfiles/shared_polizzi_o2.bashrc) onto the top of your personal bashrc at `~/.bashrc`.
+* Once you do, on o2, copy the lines in our [shared .bashrc](https://github.com/polizzilab/software-wiki/blob/main/dotfiles/shared_polizzi_o2.bashrc) onto the top of your personal bashrc at `~/.bashrc`.
 
 ## Connecting to the workstation
 
@@ -39,14 +39,14 @@ For submitting longer-running commands, it is recommended to use `tmux`. See our
 Transferring files to and from the workstation can be [pretty clunky](https://sbgrid.org/corewiki/faq-moving-data.md). 
 
 * Some use vscode; some use command-line tools such as `scp` or `rsync` on the terminal (google these if curious).
-* To ease the friction of manually using `rsync`, I (jchang) like to use a helper script on my local machine as a wrapper to `rsync`. You can find it [here](https://github.com/polizzilab/software-wiki/helper-scripts/wsync.sh). 
+* To ease the friction of manually using `rsync`, I (jchang) like to use a helper script on my local machine as a wrapper to `rsync`. You can find it [here](https://github.com/polizzilab/software-wiki/blob/main/helper-scripts/wsync.sh). 
 * **Try this!** If you want to drag-and-drop files on the workstation as if they were local files on your computer, you can use the tool `sshfs`. This uses an `ssh` to mount a workstation directory as a separate filesystem (`fs`) on your own computer (google "unix mount" if curious). Once you download `sshfs` on your computer, run this command on your computer: `sudo sshfs -o allow_other,default_permissions {USER}@transfer.sbgrid.org:/nfs/polizzi/{USER} /PATH/TO/MOUNT/POINT`. Here `{USER}` is your sbgrid username, and `/PATH/TO/MOUNT/POINT` is an empty folder on your computer. Your workstation files will then "magically" appear under that empty folder you specified. Note that you will have to reconnect each time you lose access to the internet because the underlying ssh connection will be terminated.
 
 #### Viewing pdb files
 
 * One way is to transfer them to your local computer with the above methods and then open pymol.
 * Another way is to use the protein viewer extension in vscode. It works but it's a little clunky.
-* Finally, one way is to host a http server on the workstation and point your pymol to load files from there. Jody uses the script [here](https://github.com/polizzilab/software-wiki/helper-scripts/pymol_http.py). Just run the script and copy-paste the `load` commands into your pymol command window.
+* Finally, one way is to host a http server on the workstation and point your pymol to load files from there. Jody uses the script [here](https://github.com/polizzilab/software-wiki/blob/main/helper-scripts/pymol_http.py). Just run the script and copy-paste the `load` commands into your pymol command window.
 
 ## Connecting to o2
 
