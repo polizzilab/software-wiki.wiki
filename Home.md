@@ -40,8 +40,12 @@ The lab has the following computer resources:
 * Your home directory is at `/home/$USER` and your username is (first two letters of first name) + (first letter of last name) + (4 numbers).
 * You do *not* have read access to your labmates home directories by default!
     * If you want to give your labmates access to your home directory, you can change the group of your home directory to `polizzi` with `chgrp -R polizzi ~`, and then give everyone in the polizzi access to your home dir with `chmod -R g-w ~`.
-* You have write and read access to the shared lab resources at `/n/data1/hms/bcmp/polizzi/lab`.
+* You should have write and read access to the shared lab resources at `/n/data1/hms/bcmp/polizzi/lab`; if not email IT and ask to be added to the user group `polizzi`.
 * When you log in, you are taken to a login node; you are not allowed to run compute-intensive jobs on this. Rather, jobs are sent through the [SLURM](https://harvardmed.atlassian.net/wiki/spaces/O2/pages/1586793632/Using+Slurm+Basic) software, which schedules and manages jobs for the hundreds (thousands)? of users of the shared resources.
+
+#### SLURM on o2
+
+For GPU-dependent jobs, you can use either submit to the the `gpu` or `gpu_quad` (?) partition; the gpu_quad partition tends have more resources.
 
 ## Using Slurm
 
