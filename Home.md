@@ -6,7 +6,7 @@ Welcome! This wiki serves as
 2. Information about shared software we have installed
 3. General tips and tricks for how to use computers
 
-If you are new or just getting started, please follow the [Guide: setting up workstation and cluster](Guide:-setting-up-workstation-and-cluster).
+If you are new or just getting started, please follow the [Guide: setting up workstation and cluster](./Guide:-setting-up-workstation-and-cluster).
 
 Shared softwares are installed on the workstation under  `/nfs/polizzi/shared/` and on o2 under  `/n/data1/hms/bcmp/polizzi/lab/`. Click the side bar --> to view softwares in each category.
 
