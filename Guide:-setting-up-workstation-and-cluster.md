@@ -17,12 +17,13 @@ Once your have access to the workstations and o2, please configure your account 
 
 ## Connecting to the workstation
 
-Most lab members choose to use [vscode](https://code.visualstudio.com/) as a powerful, intuitive, and graphical way to connect to the workstation. It is easy to use for running python notebooks, developing python scripts, and general file management. However, it is still limited in:
+Most lab members choose to use [vscode](https://code.visualstudio.com/) as a powerful, intuitive, and graphical way to connect to the workstation. It is easy and convenient for running python notebooks, developing python scripts, and general file management.
 
-* Uploading and downloading files
-* Viewing `.pdb` files
-* Submitting longer jobs to continue running after you exit vscode
-* Any text-based terminal commands
+#### Using vscode remote for the workstation
+
+Install vscode on your personal computer and install then install the [remote ssh extension](https://code.visualstudio.com/docs/remote/ssh). Use `npl1.in.hwlab` as the remote host. This will let you run commands and notebooks on the workstation.
+
+While vscode is convenient, it is limited to simple tasks. You will need other tools for more sophisticated tasks, such as uploading/downloading lots of files, viewing `.pdb` files, submitting longer jobs (to continue running after exiting vscode), or extended text-based terminal commands.
 
 #### Text-based commands
 
