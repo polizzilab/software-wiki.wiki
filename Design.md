@@ -74,4 +74,21 @@ last date pulled: 3/24/23
     - jupyter notebook to analyze proteinMPNN outputs by making sequence logos, plotting the probabilities and scores 
 
 
+# AttnPacker
+
+### Installation Details
+
+workstation installation path: `/nfs/polizzi/shared/programs/design/AttnPacker` 
+
+github: https://github.com/MattMcPartlon/AttnPacker/
+
+pulled and maintained by: `jchang`
+
+last date pulled: 11/13/23
+
+
+### Usage and Example Scripts
+
+- see the readme file at  `/nfs/polizzi/shared/programs/design/AttnPacker/README_polizzi` 
+
 
