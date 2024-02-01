@@ -1,4 +1,4 @@
-# Combs2
+## Combs2
 
 ### Installation Details
 
@@ -23,11 +23,11 @@ last date pulled: 08/05/23
 
 
 
-# Qbits 
-# RFDesign (hallucination & inpainting)
-# Framediff
+## Qbits 
+## RFDesign (hallucination & inpainting)
+## Framediff
 
-# RFDiffusion
+## RFDiffusion
 
 ### Installation Details
 
@@ -46,7 +46,7 @@ last date pulled: 4/01/23
 - RFdiffusion uses hydra to parse inputs. The full set of available options are in the config file [here](https://github.com/RosettaCommons/RFdiffusion/blob/main/config/inference/base.yaml).
 - using the `inpaint_seq` option generally has given lower quality results, i.e. backbone irregularities and larger backbone deviation from the fixed structure
 
-# ProteinMPNN
+## ProteinMPNN
 
 ### Installation Details
 
@@ -74,7 +74,7 @@ last date pulled: 3/24/23
     - jupyter notebook to analyze proteinMPNN outputs by making sequence logos, plotting the probabilities and scores 
 
 
-# AttnPacker
+## AttnPacker
 
 ### Installation Details
 
@@ -92,3 +92,18 @@ last date pulled: 11/13/23
 - see the readme file at  `/nfs/polizzi/shared/programs/design/AttnPacker/README_polizzi` 
 
 
+## EVCouplings
+
+workstation installation path: `/nfs/polizzi/shared/miniconda3/envs/evcouplings/` 
+
+github: https://github.com/debbiemarkslab/EVcouplings
+
+pulled and maintained by: `jchang`
+
+last date pulled: 02/01/2024
+
+### Usage and Example Scripts
+
+do `conda activate /nfs/polizzi/shared/miniconda3/envs/evcouplings/`
+
+(I installed this by making a new conda environment, installing pip, and then running pip install of the latest development version .zip)
