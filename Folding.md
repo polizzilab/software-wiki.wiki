@@ -3,6 +3,10 @@
 ### Running Colabfold Single-Sequence on an SBGrid workstation with GPUs
 
 ```python
+import os
+import multiprocessing
+import subprocess
+
 def submit_colabfold(path_to_fasta, output_dir, device=0):
     """
     Runs AF2 in single sequence mode.
@@ -17,15 +21,16 @@ def worker_submit_colabfold(tup):
     submit_colabfold(fasta_path, output_dir, idx)
 
 if __name__ == '__main__':
-    path_to_designs = './designs/laser_outputs_nounfreeze_fastas/'
+    path_to_designs = '...'
     all_fasta_paths = []
 
+    # Assumes number of design fasta files is less than or equal to the number of GPUs.
     for path in os.listdir(path_to_designs):
         fasta_path = os.path.join(path_to_designs, path)
         if os.path.isfile(fasta_path) and fasta_path.endswith('.fasta'):
             all_fasta_paths.append(fasta_path)
-    print(all_fasta_paths)
 
+    # Submits one file chunk per GPU.
     with multiprocessing.Pool(len(all_fasta_paths)) as p:
         for _ in p.imap(worker_submit_colabfold, [(fasta_path, os.path.join(path_to_designs, f'chunk_{idx}'), idx) for idx, fasta_path in enumerate(all_fasta_paths)]):
             pass
