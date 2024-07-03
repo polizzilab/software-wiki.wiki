@@ -7,7 +7,7 @@ Welcome! Our lab uses the following computer resources:
 * The CPU and GPU servers, `np-cpu-1`, `np-gpu-1`, and `np-gpu-2` for a similar purpose, although these have much more compute than the workstation
 * The o2 compute cluster, for running more intensive jobs.
 
-Our workstations are shared by all lab members for interactively developing code. They are not intended for larger, more intense jobs! To make sure everybody gets to share the resources, please be mindful and monitor your resource use with `htop`. If you are running a compute-intensive or memory-intensive job, **please submit them to o2**. We have a guide below on [how to use O2](#o2).
+Our workstation and servers are shared by all lab members for interactively developing code. They are not intended for larger, more intense jobs! To make sure everybody gets to share the resources, please be mindful and monitor your resource use with `htop`. If you are running a compute-intensive or memory-intensive job, **please submit them to o2**. We have a guide below on [how to use O2](#o2).
 
 Once your have access to the workstations and o2, please configure your account to use our lab's shared python environments as follows:
 
