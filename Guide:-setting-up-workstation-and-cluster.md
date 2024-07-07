@@ -52,3 +52,7 @@ Transferring files to and from the workstation can be [pretty clunky](https://sb
 ## Connecting to o2
 
 TODO
+
+Some helpful links for now:
+* [How to choose a partition] (https://harvardmed.atlassian.net/wiki/spaces/O2/pages/1586793641/How+to+choose+a+partition+in+O2)
+* [Scratch vs machine-local temporary filesystems] (https://harvardmed.atlassian.net/wiki/spaces/O2/pages/1588662340/Filesystems). It is recommended to copy the vdM database to the machine-local temporary filesystem for faster i/o when using COMBS on O2. Transfer and unzipping will take a few min but the overall time savings can be substantial.
