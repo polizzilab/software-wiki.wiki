@@ -10,7 +10,7 @@ in alphabetical order:
 |Isochoric| equal volume (also isovolumetric) |thermodynamics| in class |
 |Isochrone| (1) the set of all points with the same travel time (2) a special kind of curve |hydrology, urban planning, math| recreationally, only while browsing blogs |
 |Isocline| level set of a curve, for instance the nullcline in ODEs |math| hell no |
-|Isocratic| chromatography where the mobile phase composition is kept constant, rather than a gradient |chemistry| no |
+|Isocratic| chromatography where the mobile phase composition is kept constant, rather than a gradient |chemistry| yes the FPLC has this word |
 |Isoelectric point| pH where a protein/peptide is uncharged |biochemistry| sometimes in research |
 |Isoelectronic| Two molecules with different elements but the same geometry and electronic configuration |chemistry| in my undergrad lab |
 |Isoform| highy similar proteins which originate from same gene but have alternative mRNA splicing |biology| in class |
