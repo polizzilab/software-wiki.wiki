@@ -42,6 +42,10 @@ AF3 can only run on GPUs with recent CUDA Capability (for us, this means only `n
 
 ### AF3 Input Format
 
+##### Protein Ligand Example (No MSA)
+```json
+```
+
 ### Submitting AF3 Jobs
 You can submit an AF3 job by making a copy of the following script which I call `submit_af3.sh`.
 
