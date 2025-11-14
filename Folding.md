@@ -212,7 +212,7 @@ time run_alphafold.py --input_dir=${INPUT_DIR} --output_dir=${PROJECT_DIR} --db_
 
 Boltz-2 does not work on np-gpu-1.
 
-### Running Boltz Structure Prediction:
+### Running Boltz Structure Prediction
 
 To run Boltz on npl1 or np-gpu-2, the following executable can be used. The `--use_potentials` flag fixes (some) stereochemistry and clashing issues in exchange for slightly lower runtimes. Boltz also has a `--devices` flag which you can give a number `--devices 8` to automatically parallelize the predictions over multiple (8) GPUs.
 
@@ -228,7 +228,18 @@ To run Boltz on npl1 or np-gpu-2, the following executable can be used. The `--u
 
 ### Boltz Input Formats
 
-##### Basic Protein-Ligand Prediction w/o MSAs
+Boltz inputs can encoded as either YAML or FASTA files. The latter has more limited functionality but works like this:
+
+##### FASTA: Protein-Ligand Input
+
+```text
+>A|protein|empty
+SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE
+>B|smiles
+COC1=CC=C(C=C1)N2C3=C(CCN(C3=O)C4=CC=C(C=C4)N5CCCCC5=O)C(=N2)C(=O)N
+```
+
+##### YAML: Basic Protein-Ligand Prediction w/o MSAs
 
 ```yaml
 version: 1
@@ -242,7 +253,7 @@ sequences:
       smiles: 'CC[C@]1(O)C2=C(C(N3CC4=C5[C@@H]([NH3+])CCC6=C5C(N=C4C3=C2)=CC(F)=C6C)=O)COC1=O'
 ```
 
-##### Basic Protein-Ligand Prediction w/o MSAs with Affinity Prediction
+##### YAML: Basic Protein-Ligand Prediction w/o MSAs with Affinity Prediction
 
 ```yaml
 version: 1
@@ -259,7 +270,7 @@ properties:
       binder: B
 ```
 
-##### Homodimer Prediction w/o MSAs
+##### YAML: Homodimer Prediction w/o MSAs
 
 ```yaml
 version: 1
@@ -270,9 +281,13 @@ sequences:
       msa: empty
 ```
 
-##### Prediction with Templates
+##### YAML: Prediction with Templates
 
-`chain_id` for the template is which ID specified in the YAML to template. There is also a `.cif` input option, that works the same. See the [Boltz Prediction Instructions](https://github.com/jwohlwend/boltz/blob/main/docs/prediction.md) for more info.
+`chain_id` for the template is which ID specified in the YAML to template. There is also a `.cif` input option, that works the same. See the [Boltz Prediction Instructions](https://github.com/jwohlwend/boltz/blob/main/docs/prediction.md) for more info. Boltz automatically maps the residues between the template and the input sequence unlike AF3. There is a `force` option for the templates as well:
+
+> For any template you provide, you can also specify a force flag which will use a potential to enforce that the backbone does not deviate excessively from the template during the prediction. When using force one must specify also the threshold field which controls the distance (in Angstroms) that the prediction can deviate from the template.
+
+
 
 ```yaml
 version: 1
