@@ -42,6 +42,9 @@ AF3 can only run on GPUs with recent CUDA Capability (for us, this means only `n
 
 ### AF3 Input Format
 
+> [!NOTE]
+> The name field must be unique for each `input.json` file passed to the `submit_af3.sh` script below.
+
 ##### Protein Ligand Example (No MSA)
 ```json
 {
@@ -84,6 +87,52 @@ AF3 can only run on GPUs with recent CUDA Capability (for us, this means only `n
 }
 ```
 
+##### Predict a Structure Using an MSA
+
+To have AF3 generate an MSA, delete the fields setting the MSA to an empty string. It will use JACKHMMER to do this (really slow) by default. You can pass in a custom MSA by copying the contents of the A3M file into the pairedMSA and unpairedMSA strings. You can see what AF3 generates for the MSA format by running structure prediction with automatic MSA generation and checking the output directory for a `.json` file which contains your input specification as described here with the full MSA and any template CIF structures injected into the JSON data.
+
+```json
+{
+	"name": "msa-folding",
+	"sequences": [
+		{ "protein": {
+			"id": "A",
+			"sequence": "EDLIKKIKEIIKKLKELGAELEKALDRLKKAAEAKDIEAAEEALAELLKLNEEMLVLLEELKATVEKLLEEVRKIDTPAATKKVEVLEKLLDAINKLIDIVKEGLKILKEVKDLEELEEAIKEVEVLVKEADKYAAEIEEEYAKYLAI",
+			"templates": []
+		}}
+	],
+	"modelSeeds": [1],
+	"dialect": "alphafold3",
+	"version": 1
+}
+```
+
+##### Predict a Structure Using no MSAs with Templates
+
+AF3 only supports templates in CIF format (you can try converting from PDB to CIF from PyMol or by using ProDy, though there may be header fields that are missing that are required for AF3. Try comparing your converted CIF file to an AF3 output and follow error messages until it accepts the template) and templating for single chains. You cannot template a complex without connecting the chains with some kind of linker to make AF3 think it's a single chain.
+
+To use templates with AF3 you have to manually specify the mapping from the resindices of the template to the sequence you're predicting. The queryIndices are the (0-indexed) indices into the sequence you're predicting. The templateIndices are the (0-indexed) indices into the template structure.
+
+```json
+{
+	"name": "msa-folding",
+	"sequences": [
+		{ "protein": {
+			"id": "A",
+			"sequence": "EDLIKKIKEIIKKLKELGAELEKALDRLKKAAEAKDIEAAEEALAELLKLNEEMLVLLEELKATVEKLLEEVRKIDTPAATKKVEVLEKLLDAINKLIDIVKEGLKILKEVKDLEELEEAIKEVEVLVKEADKYAAEIEEEYAKYLAI",
+			"unpairedMsa": "",
+			"pairedMsa": "",
+			"templates": [
+                                "mmcifPath": "/path/to/cif/file.cif",
+                                "queryIndices": [0, 1, 2, 4, 5, 6],
+                                "templateIndices": [0, 1, 2, 3, 4, 8],
+                ]}}
+	],
+	"modelSeeds": [1],
+	"dialect": "alphafold3",
+	"version": 1
+}
+```
 
 ### Submitting AF3 Jobs
 You can submit an AF3 job by making a copy of the following script which I call `submit_af3.sh`.
