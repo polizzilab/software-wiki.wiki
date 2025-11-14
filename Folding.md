@@ -190,3 +190,11 @@ DATABASE_DIR=/programs/local/alphafold/AF3/
 time run_alphafold.py --input_dir=${INPUT_DIR} --output_dir=${PROJECT_DIR} --db_dir=${DATABASE_DIR} --model_dir=${MODEL_DIR} --num_recycles=10 --num_diffusion_samples=5 --flash_attention_implementation=xla
 ```
 
+# Boltz-2x
+
+Boltz-2 does not work on np-gpu-1.
+
+
+# RoseTTAFold-3
+
+RF3 does not work on np-gpu-1.
