@@ -115,7 +115,7 @@ To use templates with AF3 you have to manually specify the mapping from the resi
 
 ```json
 {
-	"name": "msa-folding",
+	"name": "template-folding",
 	"sequences": [
 		{ "protein": {
 			"id": "A",
