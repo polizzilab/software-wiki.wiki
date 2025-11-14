@@ -44,6 +44,25 @@ AF3 can only run on GPUs with recent CUDA Capability (for us, this means only `n
 
 ##### Protein Ligand Example (No MSA)
 ```json
+{
+	"name": "design_0",
+	"sequences": [
+		{ "protein": {
+			"id": "A",
+			"sequence": "EDLIKKIKEIIKKLKELGAELEKALDRLKKAAEAKDIEAAEEALAELLKLNEEMLVLLEELKATVEKLLEEVRKIDTPAATKKVEVLEKLLDAINKLIDIVKEGLKILKEVKDLEELEEAIKEVEVLVKEADKYAAEIEEEYAKYLAI",
+			"unpairedMsa": "",
+			"pairedMsa": "",
+			"templates": []
+		}}, 
+		{ "ligand": {
+			"id": "B", 
+			"smiles": "Cn1cnc(C[C@H]([NH3+])C(=O)[O-])c1"
+		}}
+	],
+	"modelSeeds": [1],
+	"dialect": "alphafold3",
+	"version": 1
+}
 ```
 
 ### Submitting AF3 Jobs
