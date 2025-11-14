@@ -1,6 +1,22 @@
 # AlphaFold2
 
-### Running Colabfold Single-Sequence on an SBGrid workstation with GPUs
+### ColabFold input Format
+
+ColabFold just takes a fasta with all the sequences you want to predict structures for. The structures are predicted separately despite being in the same .fasta:
+```text
+>seq1
+ABCDEFGJKLDSAHJDKSA
+>seq2
+BDFJDSKLDJSAKLDSADSAKL
+```
+
+To not predict the sequences separately, use ColabFold-Multimer and just separate the two chains to predict together with a `:`
+```text
+>seq1
+ABCDEFGJKLDSAHJDKSA:BDFJDSKLDJSAKLDSADSAKL
+```
+
+### Running ColabFold w/o MSAs
 
 ```python
 import os
