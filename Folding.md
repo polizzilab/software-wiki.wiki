@@ -196,13 +196,29 @@ Boltz-2 does not work on np-gpu-1.
 
 ### Running Boltz Structure Prediction:
 
-To run Boltz on npl1 or np-gpu-2, the following executable can be used. The `--use_potentials` flag fixes (some) stereochemistry and clashing issues in exchange for slightly lower runtimes.
+To run Boltz on npl1 or np-gpu-2, the following executable can be used. The `--use_potentials` flag fixes (some) stereochemistry and clashing issues in exchange for slightly lower runtimes. Boltz also has a `--devices` flag which you can give a number `--devices 8` to automatically parallelize the predictions over multiple (8) GPUs.
 
 ```bash
-/nfs/polizzi/bfry/miniforge3/envs/boltz2_retry/bin/boltz predict {INPUT_DIRECTORY_OR_YAML} --use_potentials --output_format pdb --devices 8
+/nfs/polizzi/bfry/miniforge3/envs/boltz2_retry/bin/boltz predict {INPUT_DIRECTORY_OR_YAML} --use_potentials --output_format pdb
 ```
 
 ### Boltz Input Formats
+
+##### Basic Protein-Ligand Prediction w/o MSAs
+
+```yaml
+version: 1
+sequences:
+  - protein:
+      id: A
+      sequence: EDLIKKIKEIIKKLKELGAELEKALDRLKKAAEAKDIEAAEEALAELLKLNEEMLVLLEELKATVEKLLEEVRKIDTPAATKKVEVLEKLLDAINKLIDIVKEGLKILKEVKDLEELEEAIKEVEVLVKEADKYAAEIEEEYAKYLAI
+      msa: empty
+  - ligand:
+      id: B
+      smiles: 'CC[C@]1(O)C2=C(C(N3CC4=C5[C@@H]([NH3+])CCC6=C5C(N=C4C3=C2)=CC(F)=C6C)=O)COC1=O'
+```
+
+##### Basic Protein-Ligand Prediction w/o MSAs with Affinity Prediction
 
 ```yaml
 version: 1
