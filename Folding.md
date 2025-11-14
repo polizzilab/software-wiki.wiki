@@ -198,6 +198,9 @@ Boltz-2 does not work on np-gpu-1.
 
 To run Boltz on npl1 or np-gpu-2, the following executable can be used. The `--use_potentials` flag fixes (some) stereochemistry and clashing issues in exchange for slightly lower runtimes. Boltz also has a `--devices` flag which you can give a number `--devices 8` to automatically parallelize the predictions over multiple (8) GPUs.
 
+>[!NOTE]
+> If you wish to generate an MSA, you can ping the ColabFold server by deleting the `msa: empty` line in the `.yaml` file and running the predict command below with an additional `--use_msa_server` flag.
+
 ```bash
 /nfs/polizzi/bfry/miniforge3/envs/boltz2_retry/bin/boltz predict {INPUT_DIRECTORY_OR_YAML} --use_potentials --output_format pdb
 ```
