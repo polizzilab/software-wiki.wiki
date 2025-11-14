@@ -414,7 +414,7 @@ To use an MSA, you need a path to a `.A3M` file containing the MSA specified bel
         "components": [
             {
                 "seq": "SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE",
-                "chain_id": ["A", "B]
+                "chain_id": ["A", "B"]
             },
         ]
     }
