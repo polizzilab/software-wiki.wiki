@@ -2,18 +2,18 @@
 
 ### ColabFold input Format
 
-ColabFold just takes a fasta with all the sequences you want to predict structures for. The structures are predicted separately despite being in the same .fasta:
+ColabFold just takes a fasta with all the sequences you want to predict structures for. The structures are predicted separately despite being in the same `.fasta`:
 ```text
 >seq1
-ABCDEFGJKLDSAHJDKSA
+SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE
 >seq2
-BDFJDSKLDJSAKLDSADSAKL
+SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE
 ```
 
-To not predict the sequences separately, use ColabFold-Multimer and just separate the two chains to predict together with a `:`
+To not predict the sequences separately, just separate the two chains to predict together with a `:`
 ```text
 >seq1
-ABCDEFGJKLDSAHJDKSA:BDFJDSKLDJSAKLDSADSAKL
+SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE:SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE
 ```
 
 ### Running ColabFold w/o MSAs
@@ -70,14 +70,14 @@ AF3 can only run on GPUs with recent CUDA Capability (for us, this means only `n
 	"sequences": [
 		{ "protein": {
 			"id": "A",
-			"sequence": "EDLIKKIKEIIKKLKELGAELEKALDRLKKAAEAKDIEAAEEALAELLKLNEEMLVLLEELKATVEKLLEEVRKIDTPAATKKVEVLEKLLDAINKLIDIVKEGLKILKEVKDLEELEEAIKEVEVLVKEADKYAAEIEEEYAKYLAI",
+			"sequence": "SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE",
 			"unpairedMsa": "",
 			"pairedMsa": "",
 			"templates": []
 		}}, 
 		{ "ligand": {
 			"id": "B", 
-			"smiles": "Cn1cnc(C[C@H]([NH3+])C(=O)[O-])c1"
+			"smiles": "COC1=CC=C(C=C1)N2C3=C(CCN(C3=O)C4=CC=C(C=C4)N5CCCCC5=O)C(=N2)C(=O)N"
 		}}
 	],
 	"modelSeeds": [1],
@@ -93,7 +93,7 @@ AF3 can only run on GPUs with recent CUDA Capability (for us, this means only `n
 	"sequences": [
 		{ "protein": {
 			"id": ["A", "B"],
-			"sequence": "EDLIKKIKEIIKKLKELGAELEKALDRLKKAAEAKDIEAAEEALAELLKLNEEMLVLLEELKATVEKLLEEVRKIDTPAATKKVEVLEKLLDAINKLIDIVKEGLKILKEVKDLEELEEAIKEVEVLVKEADKYAAEIEEEYAKYLAI",
+			"sequence": "SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE",
 			"unpairedMsa": "",
 			"pairedMsa": "",
 			"templates": []
@@ -115,7 +115,7 @@ To have AF3 generate an MSA, delete the fields setting the MSA to an empty strin
 	"sequences": [
 		{ "protein": {
 			"id": "A",
-			"sequence": "EDLIKKIKEIIKKLKELGAELEKALDRLKKAAEAKDIEAAEEALAELLKLNEEMLVLLEELKATVEKLLEEVRKIDTPAATKKVEVLEKLLDAINKLIDIVKEGLKILKEVKDLEELEEAIKEVEVLVKEADKYAAEIEEEYAKYLAI",
+			"sequence": "SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE",
 			"templates": []
 		}}
 	],
@@ -137,7 +137,7 @@ To use templates with AF3 you have to manually specify the mapping from the resi
 	"sequences": [
 		{ "protein": {
 			"id": "A",
-			"sequence": "EDLIKKIKEIIKKLKELGAELEKALDRLKKAAEAKDIEAAEEALAELLKLNEEMLVLLEELKATVEKLLEEVRKIDTPAATKKVEVLEKLLDAINKLIDIVKEGLKILKEVKDLEELEEAIKEVEVLVKEADKYAAEIEEEYAKYLAI",
+			"sequence": "SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE",
 			"unpairedMsa": "",
 			"pairedMsa": "",
 			"templates": [
@@ -228,6 +228,8 @@ To run Boltz on npl1 or np-gpu-2, the following executable can be used. The `--u
 
 ### Boltz Input Formats
 
+See the [Boltz Prediction Instructions](https://github.com/jwohlwend/boltz/blob/main/docs/prediction.md) for more info.
+
 Boltz inputs can encoded as either YAML or FASTA files. The latter has more limited functionality but works like this:
 
 ##### FASTA: Protein-Ligand Input
@@ -246,11 +248,11 @@ version: 1
 sequences:
   - protein:
       id: A
-      sequence: EDLIKKIKEIIKKLKELGAELEKALDRLKKAAEAKDIEAAEEALAELLKLNEEMLVLLEELKATVEKLLEEVRKIDTPAATKKVEVLEKLLDAINKLIDIVKEGLKILKEVKDLEELEEAIKEVEVLVKEADKYAAEIEEEYAKYLAI
+      sequence: SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE
       msa: empty
   - ligand:
       id: B
-      smiles: 'CC[C@]1(O)C2=C(C(N3CC4=C5[C@@H]([NH3+])CCC6=C5C(N=C4C3=C2)=CC(F)=C6C)=O)COC1=O'
+      smiles: 'COC1=CC=C(C=C1)N2C3=C(CCN(C3=O)C4=CC=C(C=C4)N5CCCCC5=O)C(=N2)C(=O)N'
 ```
 
 ##### YAML: Basic Protein-Ligand Prediction w/o MSAs with Affinity Prediction
@@ -260,11 +262,11 @@ version: 1
 sequences:
   - protein:
       id: A
-      sequence: EDLIKKIKEIIKKLKELGAELEKALDRLKKAAEAKDIEAAEEALAELLKLNEEMLVLLEELKATVEKLLEEVRKIDTPAATKKVEVLEKLLDAINKLIDIVKEGLKILKEVKDLEELEEAIKEVEVLVKEADKYAAEIEEEYAKYLAI
+      sequence: SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE
       msa: empty
   - ligand:
       id: B
-      smiles: 'CC[C@]1(O)C2=C(C(N3CC4=C5[C@@H]([NH3+])CCC6=C5C(N=C4C3=C2)=CC(F)=C6C)=O)COC1=O'
+      smiles: 'COC1=CC=C(C=C1)N2C3=C(CCN(C3=O)C4=CC=C(C=C4)N5CCCCC5=O)C(=N2)C(=O)N'
 properties:
   - affinity:
       binder: B
@@ -277,13 +279,13 @@ version: 1
 sequences:
   - protein:
       id: [A, B]
-      sequence: EDLIKKIKEIIKKLKELGAELEKALDRLKKAAEAKDIEAAEEALAELLKLNEEMLVLLEELKATVEKLLEEVRKIDTPAATKKVEVLEKLLDAINKLIDIVKEGLKILKEVKDLEELEEAIKEVEVLVKEADKYAAEIEEEYAKYLAI
+      sequence: SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE
       msa: empty
 ```
 
 ##### YAML: Prediction with Templates
 
-`chain_id` for the template is which ID specified in the YAML to template. There is also a `.cif` input option, that works the same. See the [Boltz Prediction Instructions](https://github.com/jwohlwend/boltz/blob/main/docs/prediction.md) for more info. Boltz automatically maps the residues between the template and the input sequence unlike AF3. There is a `force` option for the templates as well:
+`chain_id` for the template is which ID specified in the YAML to template. There is also a `.cif` input option, that works the same. Boltz automatically maps the residues between the template and the input sequence unlike AF3. There is a `force` option for the templates as well:
 
 > For any template you provide, you can also specify a force flag which will use a potential to enforce that the backbone does not deviate excessively from the template during the prediction. When using force one must specify also the threshold field which controls the distance (in Angstroms) that the prediction can deviate from the template.
 
@@ -294,7 +296,7 @@ version: 1
 sequences:
   - protein:
       id: A
-      sequence: EDLIKKIKEIIKKLKELGAELEKALDRLKKAAEAKDIEAAEEALAELLKLNEEMLVLLEELKATVEKLLEEVRKIDTPAATKKVEVLEKLLDAINKLIDIVKEGLKILKEVKDLEELEEAIKEVEVLVKEADKYAAEIEEEYAKYLAI
+      sequence: SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE
       msa: empty
 templates:
   - pdb: /path/to/pdb/file.pdb
@@ -304,3 +306,149 @@ templates:
 # RoseTTAFold-3
 
 RF3 does not work on np-gpu-1.
+
+### Running RF3
+I made a wrapper script to submit RF3 jobs at `/nfs/polizzi/bfry/test_rf3/submit_run_rf3.py`. Like AF3, there are CLI arguments that can change the prediction instructions such as the number of diffusion steps, recycles, etc...:
+
+```python
+#!/usr/bin/env python3
+
+"""
+Usage: python3 submit_run_rf3.py <input_dir> <output_dir> [device_ordinal]
+"""
+
+import sys
+import subprocess
+from pathlib import Path
+
+def main(input_, output_, device):
+
+    input_ = Path(input_)
+    output_ = Path(output_)
+
+    if not output_.exists():
+        output_.mkdir(parents=True)
+
+    subprocess.run(
+            f'pushd /nfs/polizzi/bfry/programs/modelforge; CUDA_VISIBLE_DEVICES={device} /nfs/polizzi/bfry/programs/modelforge/.venv/bin/rf3 fold inputs={input_.absolute()} out_dir={output_.absolute()} num_steps=200 early_stopping_plddt_threshold=null; popd',
+            shell=True
+    )
+
+if __name__ == '__main__':
+    device = '0'
+    try:
+        device = sys.argv[3]
+    except:
+        pass
+
+    main(sys.argv[1], sys.argv[2], device)
+```
+
+### RF3 Inputs
+
+Like the AF2/Colabfold interface, you can use one file to encode multiple inputs for RF3. This is a `.json` formatted list containing sub-dictionaries formatted as below. Like AF3, all inputs must have unique names.
+
+[Here is the link to the RF3 input documentation](https://github.com/RosettaCommons/modelforge/blob/production/src/modelhub/inference_engines/README.md)
+
+##### Protein-Ligand Predictions, w/o MSAs.
+
+```json
+[
+    {
+        "name": "test_1",
+        "components": [
+            {
+                "seq": "SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE",
+                "chain_id": "A"
+            },
+            {
+                "smiles": "COC1=CC=C(C=C1)N2C3=C(CCN(C3=O)C4=CC=C(C=C4)N5CCCCC5=O)C(=N2)C(=O)N",
+                "chain_id": "B"
+            }
+        ]
+    },{
+        "name": "test_2",
+        "components": [
+            {
+                "seq": "SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE",
+                "chain_id": "A"
+            },
+            {
+                "smiles": "COC1=CC=C(C=C1)N2C3=C(CCN(C3=O)C4=CC=C(C=C4)N5CCCCC5=O)C(=N2)C(=O)N",
+                "chain_id": "B"
+            }
+        ]
+    }
+]
+```
+
+##### Protein-Ligand Predictions, w/ MSAs.
+
+To use an MSA, you need a path to a `.A3M` file containing the MSA specified below.
+
+```json
+[
+    {
+        "name": "test_1",
+        "components": [
+            {
+                "seq": "SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE",
+                "msa_path": "/path/to/msa.a3m",
+                "chain_id": "A"
+            },
+            {
+                "smiles": "COC1=CC=C(C=C1)N2C3=C(CCN(C3=O)C4=CC=C(C=C4)N5CCCCC5=O)C(=N2)C(=O)N",
+                "chain_id": "B"
+            }
+        ]
+    }
+]
+```
+
+##### Homodimer Predictions, w/o MSAs.
+
+```json
+[
+    {
+        "name": "test_1",
+        "components": [
+            {
+                "seq": "SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE",
+                "chain_id": ["A", "B]
+            },
+        ]
+    }
+]
+```
+
+##### Ligand Conformer Fixed Inference
+
+One interesting feature of RF3 is that you can fold a protein around a fixed ligand conformer which might be useful in cases where we have a challenging ligand such as one where stereochemistry is sometimes violated by other structure prediction methods.
+
+```json
+[
+    {
+        "name": "iter_001_design_chunk_00_seq_0000",
+        "components": [
+            {
+                "seq": "MSPESKKQKVEDLLSAIVKGDTAAIQSLLSPNARGEDLNTGTRLNSAQEIVDDLKSTVDTYSIESEILSVEVEGNEVTVVTLGRVTASDGSVEVLRVEHVFEFNDDGKINSIRYLELPLG",
+                "chain_id": "A"
+            },
+            {
+                "chain_id": "B",
+                "path": "/nfs/polizzi/bfry/programs/NISE/design_campaign_exa_ntf2/test-exa.sdf"
+            }
+        ],
+        "ground_truth_conformer_selection": [
+            "B"
+        ],
+        "template_selection": [
+            "B"
+        ]
+    }
+]
+```
+
+##### Regular protein structure templating
+
+RF3 uses a custom syntax for describing what regions to template. You just pass the template `.cif` in like the `.sdf` file example above. See the link [here](https://github.com/RosettaCommons/modelforge/blob/production/src/modelhub/inference_engines/README.md#:~:text=Templating%20a%20Polymer%20(Protein%20/%20DNA%20/%20RNA)) for more information.
