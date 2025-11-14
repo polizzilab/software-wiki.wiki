@@ -256,7 +256,7 @@ sequences:
 
 ##### Prediction with Templates
 
-`chain_id` for the template is which id specified in the protein sequence to template with the pdb file. There is also a `.cif` input option, that works the same. See the [Boltz Prediction Instructions](https://github.com/jwohlwend/boltz/blob/main/docs/prediction.md) for more info.
+`chain_id` for the template is which ID specified in the YAML to template. There is also a `.cif` input option, that works the same. See the [Boltz Prediction Instructions](https://github.com/jwohlwend/boltz/blob/main/docs/prediction.md) for more info.
 
 ```yaml
 version: 1
