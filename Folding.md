@@ -65,6 +65,26 @@ AF3 can only run on GPUs with recent CUDA Capability (for us, this means only `n
 }
 ```
 
+##### Fold Two Copies of the Same Sequence (No MSA)
+```json
+{
+	"name": "homodimer-folding",
+	"sequences": [
+		{ "protein": {
+			"id": ["A", "B"],
+			"sequence": "EDLIKKIKEIIKKLKELGAELEKALDRLKKAAEAKDIEAAEEALAELLKLNEEMLVLLEELKATVEKLLEEVRKIDTPAATKKVEVLEKLLDAINKLIDIVKEGLKILKEVKDLEELEEAIKEVEVLVKEADKYAAEIEEEYAKYLAI",
+			"unpairedMsa": "",
+			"pairedMsa": "",
+			"templates": []
+		}}
+	],
+	"modelSeeds": [1],
+	"dialect": "alphafold3",
+	"version": 1
+}
+```
+
+
 ### Submitting AF3 Jobs
 You can submit an AF3 job by making a copy of the following script which I call `submit_af3.sh`.
 
