@@ -125,7 +125,7 @@ To use templates with AF3 you have to manually specify the mapping from the resi
 			"templates": [
                             "mmcifPath": "/path/to/cif/file.cif",
                             "queryIndices": [0, 1, 2, 4, 5, 6],
-                            "templateIndices": [0, 1, 2, 3, 4, 8],
+                            "templateIndices": [0, 1, 2, 3, 4, 8]
             ]}}
 	],
 	"modelSeeds": [1],
