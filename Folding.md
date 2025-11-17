@@ -12,7 +12,7 @@ SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE
 
 To not predict the sequences separately, just separate the two chains to predict together with a `:`
 ```text
->seq1
+>complex-1
 SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE:SEQWENCESEQWENCESEQWENCESEQWENCESEQWENCE
 ```
 
