@@ -1,3 +1,19 @@
+## LASErMPNN
+
+### Installation Details
+workstation installation path: `/nfs/polizzi/bfry/programs/LASErMPNN`
+
+github: https://github.com/polizzilab/LASErMPNN
+
+pulled and maintained by: `bfry`
+
+last date pulled: 12/01/2025
+
+### Usage and Example Scripts
+
+## NISE
+
+
 ## Combs2
 
 ### Installation Details
@@ -20,12 +36,6 @@ last date pulled: 08/05/23
 * Various lab members have written scripts which use Combs for design:
     * Jody has made a detailed explanation of the full design workflow is illustrated with the ligand doxorubicin in the repo [polizzilab/doxo](https://github.com/polizzilab/doxo)
     * Jerry has scripts to run a parameter sweep of combs [here](https://www.dropbox.com/sh/rvirl090gx0u04l/AACEtLCa3e_ZRf_7JURt4jCLa?dl=0). Note that this is with a fixed ligand placement!
-
-
-
-## Qbits 
-## RFDesign (hallucination & inpainting)
-## Framediff
 
 ## RFDiffusion
 
