@@ -1,7 +1,7 @@
 ## LASErMPNN
 
 ### Installation Details
-workstation installation path: `/nfs/polizzi/bfry/programs/LASErMPNN`
+sbgrid installation path: `/nfs/polizzi/bfry/programs/LASErMPNN`
 
 github: https://github.com/polizzilab/LASErMPNN
 
@@ -10,6 +10,51 @@ pulled and maintained by: `bfry`
 last date pulled: 12/01/2025
 
 ### Usage and Example Scripts
+
+To use LASErMPNN, you must move into the parent directory of the `LASErMPNN` folder that is produced by running the command `git clone https://github.com/polizzilab/LASErMPNN`. You can use the shared installation by moving into the existing installation's parent directory with the following command
+
+```bash
+cd /nfs/polizzi/bfry/programs
+```
+
+To run the LASErMPNN scripts, you should conda activate the LASErMPNN environment with the following command
+
+```bash
+conda activate /nfs/polizzi/bfry/miniforge3/envs/lasermpnn2/
+```
+
+To generate a sequence with LASErMPNN, <b><u>make sure you put hydrogens on the ligand in the input pdb file</b></u> as the code does not check that you have done this and the lack of appropriate protonation may affect the quality of the binding sites you can generate. [Here is a script that does this for you given the ligand's smiles string.](https://github.com/polizzilab/NISE/blob/main/protonate_and_add_conect_records.py)
+
+With the conda environment active and in the LASErMPNN parent directory, you should be able to print the LASErMPNN help message with the following command:
+```bash
+python -m LASErMPNN.run_batch_inference --help
+```
+
+The default behavior of the LASErMPNN installation is to use the weights `laser_weights_0p1A_nothing_heldout.pt`. These weights were trained with a backbone noise of 0.1 Å and ligand atom noise of 0.05 Å. These noise levels should not be compared directly to Ligand/ProteinMPNN as the noise is applied slightly differently. An alternative option for the weights you can use is `laser_weights_0p1A_noise_ligandmpnn_split.pt` which was trained with the LigandMPNN test set.
+
+##### Generate 10 LASErMPNN designs at temperature 0.2
+
+```bash
+python -m LASErMPNN.run_batch_inference {path to input file} {path to output directory} 10 --sequence_temp 0.2
+```
+
+##### Generate 10 LASErMPNN designs while fixing residues
+
+Create a version of your input file with the b-factors for the residues you want to fix set to `1.0` and residues you want designed set to `0.0`
+
+```python
+import prody as pr
+
+prot = pr.parsePDB('path_to_input_file')
+prot.setBetas(0.0)
+prot.select('chid B').setBetas(1.0) # Fix the residues in chain B and design everything else
+pr.writePDB('input_fixed_bfac.pdb', prot)
+```
+
+```bash
+python -m LASErMPNN.run_batch_inference input_fixed_bfac.pdb {path to output directory} 10 --sequence_temp 0.2 --fix_betas
+```
+
 
 ## NISE
 
