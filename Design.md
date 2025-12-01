@@ -42,6 +42,8 @@ python -m LASErMPNN.run_batch_inference {path to input file} {path to output dir
 
 Create a version of your input file with the b-factors for the residues you want to fix set to `1.0` and residues you want designed set to `0.0`
 
+With the LASErMPNN conda environment active, type `python` to create an interactive terminal.
+
 ```python
 import prody as pr
 
@@ -58,6 +60,29 @@ python -m LASErMPNN.run_batch_inference input_fixed_bfac.pdb {path to output dir
 By default, the run_batch_inference script will take the rotamers of the fixed residues. The `--repack_all` flag will sample new rotamers for all residues while fixing the sequence.
 
 ## NISE
+
+### Installation Details
+sbgrid installation path: `/nfs/polizzi/bfry/programs/NISE`
+
+github: https://github.com/polizzilab/NISE
+
+pulled and maintained by: `bfry`
+
+last date pulled: 12/01/2025
+
+### Usage and Example Scripts
+
+To run NISE with Boltz-2x, activate the LASErMPNN conda environment as instructed above. The default implementation of this is at `/nfs/polizzi/shared/NISE/run_nise_boltz2x.py`. Make a copy of this script in the directory you want to generate designs in since you will need to modify it. If you move the script out of the `/nfs/polizzi/shared/NISE` directory, update the `NISE_DIRECTORY_PATH` variable at the top of the script like so `NISE_DIRECTORY_PATH='/nfs/polizzi/shared/NISE/'`
+
+Next, create a directory inside your working directory where you've copied the `run_nise_boltz2x.py` script. Create an input directory where the NISE outputs will be saved such as `./nise_traj_1` and a subdirectory `./nise_traj_1/input_backbones`. Then copy a single `.pdb` file containing the input you want to start the NISE trajectory with into the `./nise_traj_1/input_backbones` directory. You should then update the params dictionary at the bottom of the copied nise submission script following the instructions in the comments for each parameter. 
+
+Make sure to:
+- Check that the NISE input backbone that you've copied to `./nise_traj_1/input_backbones/` is protonated appropriately using the `protonate_and_add_conect_records.py` script.
+- Update the `input_dir` path to `./nise_traj_1`
+- Update the `ligand_rmsd_mask_atoms`, `ligand_3lc`, `ligand_atoms_enforce_buried`, `ligand_atoms_enforce_exposed`
+- Update the `ligand_smiles`
+- Update the ligand self-consistency and protein RMSD thresholds.
+- Update the `boltz_inference_devices` to specify which GPUs to use with structure prediction.
 
 
 ## Combs2
