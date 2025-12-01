@@ -55,6 +55,7 @@ pr.writePDB('input_fixed_bfac.pdb', prot)
 python -m LASErMPNN.run_batch_inference input_fixed_bfac.pdb {path to output directory} 10 --sequence_temp 0.2 --fix_betas
 ```
 
+By default, the run_batch_inference script will take the rotamers of the fixed residues. The `--repack_all` flag will sample new rotamers for all residues while fixing the sequence.
 
 ## NISE
 
