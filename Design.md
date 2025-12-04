@@ -53,6 +53,8 @@ prot.select('chid B').setBetas(1.0) # Fix the residues in chain B and design eve
 pr.writePDB('input_fixed_bfac.pdb', prot)
 ```
 
+You can replace the `'chid B'` selection with anything you want to fix following the [ProDy selection syntax which you can see more examples of here](http://www.bahargroup.org/prody/manual/reference/atomic/select.html#module-prody.atomic.select)
+
 ```bash
 python -m LASErMPNN.run_batch_inference input_fixed_bfac.pdb {path to output directory} 10 --sequence_temp 0.2 --fix_betas
 ```
