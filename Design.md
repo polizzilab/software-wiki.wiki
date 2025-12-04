@@ -53,7 +53,7 @@ prot.select('chid B').setBetas(1.0) # Fix the residues in chain B and design eve
 pr.writePDB('input_fixed_bfac.pdb', prot)
 ```
 
-You can replace the `'chid B'` selection with anything you want to fix following the [ProDy selection syntax which you can see more examples of here](http://www.bahargroup.org/prody/manual/reference/atomic/select.html#module-prody.atomic.select). Just make sure the CA of each residue you're interested in fixing the identity of is contained in the selection. If you want to do a distance based selection make sure to use the ['same residue as' syntax] (http://www.bahargroup.org/prody/manual/reference/atomic/select.html#module-prody.atomic.select:~:text=Expanding%20selections%C2%B6)
+You can replace the `'chid B'` selection with anything you want to fix following the [ProDy selection syntax which you can see more examples of here](http://www.bahargroup.org/prody/manual/reference/atomic/select.html#module-prody.atomic.select). Just make sure the CA of each residue you're interested in fixing the identity of is contained in the selection. If you want to do a distance based selection make sure to use the ['same residue as' syntax](http://www.bahargroup.org/prody/manual/reference/atomic/select.html#module-prody.atomic.select:~:text=Expanding%20selections%C2%B6)
 
 ```bash
 python -m LASErMPNN.run_batch_inference input_fixed_bfac.pdb {path to output directory} 10 --sequence_temp 0.2 --fix_betas
