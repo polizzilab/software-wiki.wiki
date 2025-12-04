@@ -23,7 +23,7 @@ To run the LASErMPNN scripts, you should conda activate the LASErMPNN environmen
 conda activate /nfs/polizzi/bfry/miniforge3/envs/lasermpnn2/
 ```
 
-To generate a sequence with LASErMPNN, <b><u>make sure you put hydrogens on the ligand in the input pdb file</b></u> as the code does not check that you have done this and the lack of appropriate protonation may affect the quality of the binding sites you can generate. [Here is a script that does this for you given the ligand's smiles string.](https://github.com/polizzilab/NISE/blob/main/protonate_and_add_conect_records.py)
+To generate a sequence with LASErMPNN, <b><u>make sure you put hydrogens on the ligand in the input pdb file</b></u> as the code does not check that you have done this and the lack of appropriate protonation may affect the quality of the binding sites you can generate. [Here is a script that does this for you given the ligand's smiles string which should be in the appropriate protonation state.](https://github.com/polizzilab/NISE/blob/main/protonate_and_add_conect_records.py)
 
 With the conda environment active and in the LASErMPNN parent directory, you should be able to print the LASErMPNN help message with the following command:
 ```bash
