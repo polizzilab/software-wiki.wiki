@@ -348,7 +348,7 @@ if __name__ == '__main__':
 
 Like the AF2/Colabfold interface, you can use one file to encode multiple inputs for RF3. This is a `.json` formatted list containing sub-dictionaries formatted as below. Like AF3, all inputs must have unique names.
 
-[Here is the link to the RF3 input documentation](https://github.com/RosettaCommons/modelforge/blob/production/src/modelhub/inference_engines/README.md)
+[Here is the link to the RF3 input documentation](https://github.com/RosettaCommons/foundry/blob/production/models/rf3/README.md)
 
 ##### Protein-Ligand Predictions, w/o MSAs.
 
