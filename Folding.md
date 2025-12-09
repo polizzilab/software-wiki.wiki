@@ -330,8 +330,8 @@ def main(input_, output_, device):
         output_.mkdir(parents=True)
 
     subprocess.run(
-            f'pushd /nfs/polizzi/bfry/programs/modelforge; CUDA_VISIBLE_DEVICES={device} /nfs/polizzi/bfry/programs/modelforge/.venv/bin/rf3 fold inputs={input_.absolute()} out_dir={output_.absolute()} num_steps=200 early_stopping_plddt_threshold=null; popd',
-            shell=True
+        f'pushd /nfs/polizzi/bfry/programs/modelforge; CUDA_VISIBLE_DEVICES={device} /nfs/polizzi/bfry/miniforge3/envs/rf3/bin/rf3 fold inputs={input_.absolute()} out_dir={output_.absolute()} num_steps=50 early_stopping_plddt_threshold=null diffusion_batch_size=1; popd',
+        shell=True
     )
 
 if __name__ == '__main__':
