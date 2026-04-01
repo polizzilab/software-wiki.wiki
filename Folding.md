@@ -205,7 +205,7 @@ MODEL_DIR=/nfs/polizzi/shared/programs/structpred/alphafold3/weights/
 DATABASE_DIR=/programs/local/alphafold/AF3/
 
 # Run the AlphaFold command
-time run_alphafold.py --input_dir=${INPUT_DIR} --output_dir=${PROJECT_DIR} --db_dir=${DATABASE_DIR} --model_dir=${MODEL_DIR} --num_recycles=10 --num_diffusion_samples=5 --flash_attention_implementation=xla
+time run_alphafold3.py --input_dir=${INPUT_DIR} --output_dir=${PROJECT_DIR} --db_dir=${DATABASE_DIR} --model_dir=${MODEL_DIR} --num_recycles=10 --num_diffusion_samples=5 --flash_attention_implementation=xla
 ```
 
 # Boltz-2x
